@@ -23,9 +23,9 @@ struct SignInView: View {
                 .frame(width: 88, height: 88)
                 .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
 
-            Text("Network")
+            Text("16Ahead Network")
                 .font(.largeTitle.bold())
-            Text("Sign in with your TODD account to browse your contacts.")
+            Text("Sign in with your 16Ahead account to browse your contacts.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

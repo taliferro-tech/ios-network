@@ -78,7 +78,7 @@ struct ContactDetailView: View {
         .confirmationDialog("Delete this contact?", isPresented: $isConfirmingDelete, titleVisibility: .visible) {
             Button("Delete Contact", role: .destructive) { deleteContact() }
         } message: {
-            Text("This removes the contact everywhere you use TODD, including the web.")
+            Text("This removes the contact everywhere you use 16Ahead, including the web.")
         }
     }
 

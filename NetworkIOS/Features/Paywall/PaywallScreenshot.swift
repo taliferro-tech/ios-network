@@ -14,7 +14,7 @@ enum PaywallScreenshot {
     static var current: Preview? {
         #if DEBUG
         guard ProcessInfo.processInfo.arguments.contains("-paywallScreenshot") else { return nil }
-        return Preview(name: "NetRela", price: "$9.99")
+        return Preview(name: "16Ahead Network", price: "$9.99")
         #else
         return nil
         #endif

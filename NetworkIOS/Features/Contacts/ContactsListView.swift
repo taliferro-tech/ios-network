@@ -23,7 +23,7 @@ struct ContactsListView: View {
                 .refreshable { await store.refresh() }
                 .task {
                     await store.loadIfNeeded()
-                    if let target = RelationshipsDemo.startTarget, path.isEmpty {
+                    if let target = RelationshipsDemo.startTarget, target != "pipeline", path.isEmpty {
                         if target == "new" { isAdding = true } else { path = [target] }
                     }
                 }
@@ -46,7 +46,7 @@ struct ContactsListView: View {
                         if let contact = pendingDelete { delete(contact) }
                     }
                 } message: {
-                    Text("This removes the contact everywhere you use TODD, including the web.")
+                    Text("This removes the contact everywhere you use 16Ahead, including the web.")
                 }
                 .alert("Couldn't delete", isPresented: Binding(get: { deleteError != nil }, set: { if !$0 { deleteError = nil } })) {
                     Button("OK") { deleteError = nil }

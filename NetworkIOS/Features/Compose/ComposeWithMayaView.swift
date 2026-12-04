@@ -7,7 +7,7 @@ struct ComposeWithMayaView: View {
     var body: some View {
         NavigationStack {
             content
-                .navigationTitle("Email with Maya")
+                .navigationTitle("Email with the Marketing Assistant")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
@@ -24,7 +24,7 @@ struct ComposeWithMayaView: View {
         case .drafting:
             VStack(spacing: 16) {
                 ProgressView()
-                Text("Maya is drafting a note to \(viewModel.card.displayName.isEmpty ? "this contact" : viewModel.card.displayName)…")
+                Text("The Marketing Assistant is drafting a note to \(viewModel.card.displayName.isEmpty ? "this contact" : viewModel.card.displayName)…")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -66,7 +66,7 @@ struct ComposeWithMayaView: View {
     private var previewForm: some View {
         Form {
             if let summary = viewModel.summary, !summary.isEmpty {
-                Section("Why Maya suggests this") {
+                Section("Why the Marketing Assistant suggests this") {
                     Text(summary)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)

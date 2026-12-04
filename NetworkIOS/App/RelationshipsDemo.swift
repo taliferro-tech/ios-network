@@ -15,7 +15,7 @@ enum RelationshipsDemo {
     }
 
     /// `-relationshipsDemo d1` opens that contact; `-relationshipsDemo new`
-    /// opens the editor.
+    /// opens the editor; `-relationshipsDemo pipeline` opens the Pipeline tab.
     static var startTarget: String? {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments

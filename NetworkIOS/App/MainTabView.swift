@@ -3,16 +3,16 @@ import TODDAuthKit
 import TODDAwardsKit
 import TODDProfileKit
 
-/// The signed-in app: Relationships (health), Contacts, Cards (the page-curl
-/// feed), and Me. One `ContactStore` is shared by every tab.
+/// The signed-in app: Relationships (health), Contacts, Pipeline, Cards (the
+/// page-curl feed), and Me. One `ContactStore` is shared by every tab.
 struct MainTabView: View {
-    enum Tab: Hashable { case relationships, contacts, cards, me }
+    enum Tab: Hashable { case relationships, contacts, pipeline, cards, me }
 
     @ObservedObject var authService: AuthService
     @ObservedObject var awardsService: AwardsService
     let apiClient: NetworkAPIClient
     @StateObject private var store: ContactStore
-    @State private var selection: Tab = .contacts
+    @State private var selection: Tab = RelationshipsDemo.startTarget == "pipeline" ? .pipeline : .contacts
     @State private var statusFilter: String?
 
     init(authService: AuthService, awardsService: AwardsService, apiClient: NetworkAPIClient) {
@@ -33,6 +33,13 @@ struct MainTabView: View {
             ContactsListView(store: store, statusFilter: $statusFilter)
                 .tabItem { Label("Contacts", systemImage: "person.crop.rectangle.stack") }
                 .tag(Tab.contacts)
+
+            PipelineView(store: store) { stage in
+                statusFilter = stage.isEmpty ? nil : stage
+                selection = .contacts
+            }
+            .tabItem { Label("Pipeline", systemImage: "chart.bar.doc.horizontal") }
+            .tag(Tab.pipeline)
 
             CardFeedView(
                 viewModel: CardFeedViewModel(apiClient: apiClient, currentUserId: authService.userId),
@@ -61,8 +68,8 @@ struct MeView: View {
     @State private var isOpeningWeb = false
     @State private var webError: String?
 
-    private static let networkHost = URL(string: "https://network.taliferro.tech")!
-    private static let toddHost = URL(string: "https://todd.taliferro.tech")!
+    private static let networkHost = URL(string: "https://network.16ahead.com")!
+    private static let toddHost = URL(string: "https://app.16ahead.com")!
 
     var body: some View {
         NavigationStack {
@@ -86,7 +93,7 @@ struct MeView: View {
                         Label("Import a CSV file", systemImage: "square.and.arrow.down")
                     }
                     Button { openWeb(path: "/daily-momentum", host: Self.toddHost) } label: {
-                        Label("Daily Momentum in TODD", systemImage: "flame")
+                        Label("Daily Momentum in 16Ahead", systemImage: "flame")
                     }
                 }
                 .disabled(isOpeningWeb)
@@ -101,7 +108,7 @@ struct MeView: View {
                 Button("Cancel", role: .cancel) {}
                 Button("Log Out", role: .destructive) { try? authService.signOut() }
             } message: {
-                Text("Contacts saved on this iPhone are removed. You can sign in again with your TODD account.")
+                Text("Contacts saved on this iPhone are removed. You can sign in again with your 16Ahead account.")
             }
             .alert("Couldn't open that page", isPresented: Binding(get: { webError != nil }, set: { if !$0 { webError = nil } })) {
                 Button("OK") { webError = nil }
@@ -119,7 +126,7 @@ struct MeView: View {
                 baseURL: AppConfig.fromBundle().apiBaseURL,
                 idToken: { try await authService.freshIdToken() }
             ),
-            appName: "Relationships",
+            appName: "16Ahead Network",
             accent: RT.blue,
             onOpenWebSettings: { openWeb(path: "/update-profile", host: Self.toddHost) },
             onAccountDeleted: {

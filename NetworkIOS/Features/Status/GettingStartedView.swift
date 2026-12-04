@@ -26,7 +26,7 @@ struct GettingStartedView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(progress?.allDone == true ? "You're all set" : "Get the most out of Network")
+                    Text(progress?.allDone == true ? "You're all set" : "Get the most out of 16Ahead Network")
                         .font(.title.bold())
                         .foregroundStyle(theme.primaryText)
                     Text("Each step checks itself off as you go.")
@@ -54,7 +54,7 @@ struct GettingStartedView: View {
                     Text(errorMessage).foregroundStyle(theme.secondaryText)
                 }
 
-                Toggle("Show this when I open Network", isOn: $showAtStartup)
+                Toggle("Show this when I open 16Ahead Network", isOn: $showAtStartup)
                     .font(.subheadline)
                     .foregroundStyle(theme.primaryText)
                     .tint(Self.accent)

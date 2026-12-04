@@ -27,8 +27,8 @@ struct CardFeedView: View {
     @State private var isOpeningWebHandoff = false
     @State private var webHandoffErrorMessage: String?
 
-    private static let networkHost = URL(string: "https://network.taliferro.tech")!
-    private static let toddHost = URL(string: "https://todd.taliferro.tech")!
+    private static let networkHost = URL(string: "https://network.16ahead.com")!
+    private static let toddHost = URL(string: "https://app.16ahead.com")!
 
     /// Destinations reachable from the account menu via the shared
     /// `TODDAuthKit.WebHandoff` real-token handoff - opens already signed
@@ -128,13 +128,13 @@ struct CardFeedView: View {
         .sheet(item: $shareItem) { item in
             ActivityShareSheet(activityItems: [item.url])
         }
-        .alert("Log out of Network?", isPresented: $isShowingLogoutConfirmation) {
+        .alert("Log out of 16Ahead Network?", isPresented: $isShowingLogoutConfirmation) {
             Button("Cancel", role: .cancel) { }
             Button("Log Out", role: .destructive) {
                 try? authService.signOut()
             }
         } message: {
-            Text("You can sign in again with your TODD account.")
+            Text("You can sign in again with your 16Ahead account.")
         }
         .sheet(isPresented: $isAddingContact) {
             ContactEditorView(mode: .create, apiClient: viewModel.apiClient) { created in
@@ -178,7 +178,7 @@ struct CardFeedView: View {
                 baseURL: AppConfig.fromBundle().apiBaseURL,
                 idToken: { try await authService.freshIdToken() }
             ),
-            appName: "Network",
+            appName: "16Ahead Network",
             accent: Color(red: 0.07, green: 0.24, blue: 0.55),
             onOpenWebSettings: { openWebHandoff(path: "/update-profile", host: Self.toddHost) },
             onAccountDeleted: {
@@ -242,7 +242,7 @@ struct CardFeedView: View {
                     Button {
                         isShowingStatus = true
                     } label: {
-                        Label("Network Status", systemImage: "gauge.medium")
+                        Label("Relationship Health", systemImage: "gauge.medium")
                     }
                     Button {
                         isShowingLogoutConfirmation = true

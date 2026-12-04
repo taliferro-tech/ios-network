@@ -34,7 +34,7 @@ struct RootView: View {
                 // from inside it.
                 OnboardingWizardView(authService: authService)
             } else if !sessionGate.isUnlocked {
-                BiometricLockView(reason: "Unlock Network to view your contacts.") {
+                BiometricLockView(reason: "Unlock 16Ahead Network to view your contacts.") {
                     sessionGate.markUnlocked()
                 }
             } else if entitlementService.isLoadingEntitlement {
@@ -69,7 +69,7 @@ struct RootView: View {
         )) { award in
             AwardUnlockView(
                 award: award,
-                appName: "Network",
+                appName: "16Ahead Network",
                 unlockedCount: awardsService.unlockedCount,
                 totalCount: awardsService.totalCount,
                 onContinue: { awardsService.dismissCurrentUnlock() }

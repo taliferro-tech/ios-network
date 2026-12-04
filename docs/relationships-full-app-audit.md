@@ -101,10 +101,13 @@ Legend: **Web** = in web Network today. **Left behind** = only in taliferrotech'
 3. **Expose reply intelligence** through mobile endpoints. Find what `view.component.ts` calls, and wrap those calls with verified auth.
 4. **Pipeline and progress data:** check whether `/network/stats` (`contactsByStatus`) is enough for the zones and action priorities, or whether a `/mobile/network/progress` endpoint is needed.
 
-## 5. Rebrand checklist (Network → Relationships)
+## 5. Rebrand checklist (Network → NetRela)
 
-- App Store name: plain "Relationships" is almost certainly taken. Options: "TODD Relationships" or "Relationships by Taliferro". Check availability in App Store Connect.
-- Change `CFBundleDisplayName`, the icon, the paywall copy, onboarding copy and award names that say "Network".
+Decided 2026-10-09: the app is named **NetRela** (short for Network Relationships). "Relationships" stays as the name of the health tab.
+
+
+- App Store name: **NetRela**. Suggested subtitle: "Network Relationships". Check availability in App Store Connect.
+- ✅ Home-screen name, Face ID message, sign-in, paywall, onboarding, Getting Started, awards and log-out text now say NetRela (2026-10-09). Still to do: a new icon.
 - Bundle ID `tech.taliferro.networkios` can't change and isn't shown to users, so keep it. Keep the same App Store record too; resubmitting it with substantial changes is what Apple asked for.
 - Subscription product `TODDNetwork10001`: its display name can change; the ID can't.
 - Rename the design's "Network health" to "Relationship health".

@@ -22,7 +22,7 @@ enum NetworkAwards {
     @MainActor
     static func makeService(authService: AuthService) -> AwardsService {
         AwardsService(
-            appName: "Network",
+            appName: "16Ahead Network",
             ladder: ladder,
             api: AwardsAPI(
                 baseURL: AppConfig.fromBundle().apiBaseURL,

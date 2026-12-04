@@ -260,7 +260,7 @@ struct ContactCardView: View {
 
     private func insightCard(_ text: String) -> some View {
         VStack(alignment: .leading, spacing: 7) {
-            Label("TODD Insight", systemImage: "sparkles")
+            Label("16Ahead Insight", systemImage: "sparkles")
                 .font(.subheadline.weight(.bold)).foregroundStyle(.blue)
             Text(text.replacingOccurrences(of: "\\n", with: "\n"))
                 .font(.subheadline).foregroundStyle(ink.opacity(0.88))
@@ -280,7 +280,7 @@ struct ContactCardView: View {
         HStack(spacing: 12) {
             if let onMaya {
                 Button(action: onMaya) {
-                    Label("Maya", systemImage: "sparkles")
+                    Label("Draft email", systemImage: "sparkles")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(ContactActionButtonStyle(fill: blue, foreground: .white, border: .clear))

@@ -8,6 +8,7 @@
 	</array>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
+		<string>applinks:network.16ahead.com</string>
 		<string>applinks:network.taliferro.tech</string>
 	</array>
 </dict>

@@ -20,7 +20,7 @@ struct PaywallView: View {
                 .frame(width: 72, height: 72)
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
 
-            Text("Subscribe to Network")
+            Text("Subscribe to 16Ahead Network")
                 .font(.title2.bold())
             Text("An active subscription is required to browse your contacts.")
                 .font(.subheadline)
@@ -91,7 +91,7 @@ struct PaywallView: View {
                     .padding(.horizontal, 24)
             }
 
-            SubscriptionLegalFooter()
+            NetworkLegalFooter()
                 .padding(.top, 8)
 
             Spacer()
@@ -103,6 +103,30 @@ struct PaywallView: View {
         .padding()
         .task {
             await entitlementService.loadProducts()
+        }
+    }
+}
+
+/// Auto-renew terms plus 16Ahead's Terms of Use and Privacy Policy - the same
+/// links the App Store listing carries (App Review 3.1.2). Network's own copy of
+/// TODDEntitlementKit's SubscriptionLegalFooter, which links taliferro.com.
+private struct NetworkLegalFooter: View {
+    private let termsURL = URL(string: "https://16ahead.com/terms")!
+    private let privacyURL = URL(string: "https://16ahead.com/privacy")!
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Text("Subscriptions auto-renew unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your Apple ID account settings.")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 24)
+
+            HStack(spacing: 16) {
+                Link("Terms of Use", destination: termsURL)
+                Link("Privacy Policy", destination: privacyURL)
+            }
+            .font(.caption2)
         }
     }
 }

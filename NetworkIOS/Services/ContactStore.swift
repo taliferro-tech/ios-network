@@ -88,6 +88,16 @@ final class ContactStore: ObservableObject {
         remove(id: id)
     }
 
+    /// Moves a contact to a pipeline stage (Pipeline tab's Move). In the
+    /// screenshot demo it only changes the row on this device.
+    func setStatus(id: String, status: String) async throws {
+        if RelationshipsDemo.isOn {
+            if let index = contacts.firstIndex(where: { $0.contactId == id }) { contacts[index].status = status }
+            return
+        }
+        upsert(try await apiClient.setContactStatus(id: id, status: status))
+    }
+
     /// Contact count per status, for the pipeline and filters.
     var countsByStatus: [String: Int] {
         contacts.reduce(into: [:]) { counts, contact in

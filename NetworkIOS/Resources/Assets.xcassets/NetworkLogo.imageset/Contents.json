@@ -1,9 +1,18 @@
 {
   "images" : [
     {
-      "filename" : "network-logo.png",
-      "idiom" : "universal",
-      "scale" : "1x"
+      "filename" : "network-dial-light.png",
+      "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "network-dial-dark.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

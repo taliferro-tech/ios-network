@@ -30,7 +30,7 @@ struct NetworkStatusView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(BackgroundView().ignoresSafeArea())
         }
-        .navigationTitle("Network Status")
+        .navigationTitle("Relationships")
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
     }
@@ -53,7 +53,7 @@ struct NetworkStatusView: View {
                     Text("Symptom, treatment, relief, and proof")
                         .font(.title3.weight(.bold))
                         .foregroundStyle(theme.primaryText)
-                    Text("Each signal shows what is happening across the relationship network and where TODD can help next.")
+                    Text("Each signal shows what is happening across the relationship network and where 16Ahead can help next.")
                         .font(.subheadline)
                         .foregroundStyle(theme.secondaryText)
                     diagnosisRow("Relationships need attention", value: stats.contactsNeedingFollowUp, detail: "contacts have not been contacted recently", tone: .orange, theme: theme)
@@ -91,14 +91,14 @@ struct NetworkStatusView: View {
     private func commandDeck(_ stats: NetworkStats, theme: NetworkTheme) -> some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 7) {
-                Text("TODD COMMAND DECK")
+                Text("16AHEAD COMMAND DECK")
                     .font(.caption.weight(.bold))
                     .tracking(2)
                     .foregroundStyle(.blue)
                 Label("Relationships", systemImage: "point.3.connected.trianglepath.dotted")
                     .font(.largeTitle.weight(.bold))
                     .foregroundStyle(theme.primaryText)
-                Text("Diagnose relationship pain, watch TODD treat it, and see which contacts are moving back toward momentum.")
+                Text("Diagnose relationship pain, watch 16Ahead treat it, and see which contacts are moving back toward momentum.")
                     .font(.subheadline)
                     .foregroundStyle(theme.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)

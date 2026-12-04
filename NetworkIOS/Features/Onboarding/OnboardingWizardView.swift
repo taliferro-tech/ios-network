@@ -114,7 +114,7 @@ struct OnboardingWizardView: View {
             Text("You're already 1 step in - the app is on your phone. Let's set up the rest.")
                 .font(.subheadline)
                 .foregroundStyle(theme.secondaryText)
-            question("What's your first name?", hint: "Network and Maya use it to personalize everything you send.", theme: theme)
+            question("What's your first name?", hint: "16Ahead uses it to personalize everything you send.", theme: theme)
             textField("First name", text: $draft.firstName, contentType: .givenName)
 
         case .lastName:
@@ -140,11 +140,11 @@ struct OnboardingWizardView: View {
             }
 
         case .company:
-            question("What's your company called?", hint: "We'll use it when Maya drafts outreach for you.", theme: theme)
+            question("What's your company called?", hint: "We'll use it when the Marketing Assistant drafts outreach for you.", theme: theme)
             textField("Company name", text: $draft.companyName, contentType: .organizationName)
 
         case .helpWith:
-            question("What do you want Network to help you with?", hint: "Pick as many as you like.", theme: theme)
+            question("What do you want 16Ahead Network to help you with?", hint: "Pick as many as you like.", theme: theme)
             ChipFlowLayout(spacing: 10) {
                 ForEach(OnboardingProfileDraft.helpOptions, id: \.self) { option in
                     chip(option, isSelected: draft.helpWith.contains(option), theme: theme) {
@@ -167,7 +167,7 @@ struct OnboardingWizardView: View {
             timezonePicker(theme)
 
         case .signIn:
-            question("Last step: create your account", hint: "Sign in to save your answers and open Network.", theme: theme)
+            question("Last step: create your account", hint: "Sign in to save your answers and open 16Ahead Network.", theme: theme)
             VStack(spacing: 12) {
                 SignInWithAppleButtonView(
                     onSignedIn: { Task { await bootstrap() } },
